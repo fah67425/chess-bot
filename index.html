@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>chess bot</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main id="gamecontainer">
+            <h1>chess bot</h1>
+            <p id="gamestatus">your turn (white turn)</p>
+
+            <div class="playercard">
+                <h3>Roy (Bot)</h3>
+                <p>black</p>
+                <div id="blacktakes" class="capturedpieces"></div>
+            </div>
+
+            <div class="difficulty">
+                <label for="difficulty">bot difficulty: </label>
+
+                <select id="difficulty">
+                    <option value="easy">EASY</option>
+                    <option value="medium">MEDIUM</option>
+                    <option value="hard">HARD</option>
+                </select>
+
+                <label for="clocktime">clock time: </label>
+
+                <select id="clocktime">
+                    <option value="60">1 MIN</option>
+                    <option value="180">3 MIN</option>
+                    <option value="300" selected>5 MIN</option>
+                    <option value="600">10 MIN</option>
+                    <option value="900">15 MIN</option>
+                </select>
+
+                <label for="boardtheme">board theme: </label>
+
+                <select id="boardtheme">
+                    <option value="classic" selected>DEFAULT</option>
+                    <option value="blue">BLUE</option>
+                    <option value="green">GREEN</option>
+                    <option value="purple">PURPLE</option>
+                    <option value="gray">GRAY</option>
+                </select>
+            </div>
+            
+            <div class="evaluationbar">
+                <div id="blackadvantage" class="blackadvantage"></div>
+                <div id="whiteadvantage" class="whiteadvantage"></div>
+            </div>
+            
+
+            <div id="gameoverpopup" class="popupoverlay">
+                <div class="popupbox">
+                    <h2 id="popuptitle">GAME OVER</h2>
+                    <p id="popupmessage">game finished.</p>
+
+                    <button id="popuprestart">PLAY AGAIN</button>
+                    <button id="popupclose">CLOSE</button>
+                    <button id="analysisbtn">ANALYSIS GAME</button>
+                </div>
+            </div>
+
+            <div id="analysisscreen" class="analysisscreen">
+
+                <h2>game analysis</h2>
+
+                <div class="analysissummary">
+                    <div>
+                        <h3 id="whiteaccuracy">0</h3>
+                        <p>white good moves</p>
+                    </div>
+
+                    <div>
+                        <h3 id="blackaccuracy">0</h3>
+                        <p>black good moves</p>
+                    </div>
+                </div>
+
+                <h3>move breakdown</h3>
+
+                <div id="analysislist"></div>
+
+                <button id="backtogame">close</button>
+
+            </div>
+
+            <div class="statspanel">
+                <div class="stat">
+                    <h3><span id="wincount">0</span> wins</h3>
+                </div>
+
+                <div class="stat">
+                    <h3><span id="losecount">0</span> lose</h3>
+                </div>
+
+                <div class="stat">
+                    <h3><span id="drawcount">0</span> draws</h3>
+                </div>
+            </div>
+
+            <div class="timer">
+                    <h3 id="blacktimer">05:00</h3>
+
+                    <h3 id="whitetimer">05:00</h3>
+            </div>
+
+            <div id="chessboard" class="chessboard"></div>
+
+            <div class="gameinfo">
+                <h3>move history</h3>
+                <div id="movehistory">
+                    <p id="nomovefirst"></p>
+                </div>
+            </div>
+
+            <div class="playercard">
+                <h3>You</h3>
+                <p>white</p>
+                <div id="whitetakes" class="capturedpieces"></div>
+            </div>
+
+            <div class="controls">
+                <button id="undobtn">TAKEBACK</button>
+                <button id="restartbtn">RESTART</button>
+                <button id="resignbtn">RESIGN</button>
+            </div>
+
+            <div id="sonimg">
+                <img src="integrason.jpg">
+                <button id="sonbtn"></button>
+                <p id="abc">try pinching my nose</p>
+            </div>
+        </main>
+
+        <div id="sonscreen">
+            <img src="son-meme.webp">
+            <h3>who told you to press that shii</h3>
+        </div>
+
+
+        <script type="module" src="main.js"></script>
+    </body>
+</html>

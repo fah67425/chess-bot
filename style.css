@@ -1,0 +1,522 @@
+* {
+    box-sizing      : border-box;
+    margin          : 0;
+    padding         : 0;
+}
+
+body {
+    min-height      : 100vh;
+    background      : black;
+    color           : white;
+    display         : flex;
+    font-family     : Tahoma;
+    display         : flex;
+    justify-content : center;
+    align-items     : center;
+    padding         : 20px;
+    overflow        : hidden;
+}
+
+#gamecontainer {
+    text-align      : center;
+    max-width       : 480px;
+    text-align      : center;
+}
+
+h1 {
+    position        : sticky;
+    top             : 0;
+    margin-bottom   : 10px;
+}
+
+#gamestatus {
+    margin-bottom   : 5px;
+    color           : #a5b4fc;
+}
+
+.playercard {
+    border-radius   : 10px;
+    display         : flex;
+    align-items     : center;
+    gap             : 12px;
+    background      : #252938;
+    padding         : 12px;
+    margin          : 12px 0;
+    text-align      : left;  
+    height          : 20px;
+}
+
+.playercard h3 {
+    font-size       : 16px;
+}
+
+.playercard p {
+    color           : #a0a5b5;
+    font-size       : 13px;
+    margin-top      : 4px;
+}
+
+.chessboard {
+    display         : grid;
+    grid-template-columns 
+                    : repeat(8, 1fr);
+    width           : 450px;
+    height          : 450px;
+    aspect-ratio    : 1;
+    border          : 4px solid #34394a;
+    border-radius   : 5px;
+    overflow        : hidden;
+}
+
+.square {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    aspect-ratio    : 1;
+    cursor          : pointer;
+    border          : none;
+    padding         : 2px;
+    outline         : none;
+    border: 1px solid black;
+}
+
+.light {
+    background      : silver;
+}
+
+.dark {
+    background      : #8fde28;
+}
+
+.square.selected {
+    background      : #eabf45;
+}
+
+.square.validmove {
+    background      : #00ffb3;
+}
+
+.piece {
+    width           : 82%;
+    height          : 82%;
+    border-radius   : 50%;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    font-size       : 20px;
+    font-weight     : bold;
+    user-select     : none;
+}
+
+.whitepiece {
+    color           : white;
+    border          : 2px solid white;
+    font-weight     : bold;
+    background      : gray;
+}
+
+.blackpiece {
+    background      : gray;
+    color           : black;
+    border          : 2px solid black;
+    font-weight     : bold;
+}
+
+.controls {
+    display         : flex;
+    gap             : 10px;
+    margin-top      : 0;
+}
+
+.controls button {
+    flex            : 1;
+    padding         : 12px;
+    border          : none;
+    border-radius   : 8px;
+    background      : yellow;
+    color           : black;
+    font-size       : 15px;
+    cursor          : pointer;
+    outline         : none;
+    transition      : 0.5s;
+}
+
+.controls button:hover {
+    background      : #0033a6;
+    color           : white;
+    transform       : scale(1.07);
+}
+
+button:disabled {
+    opacity         : 0.5;
+    cursor          : not-allowed;
+}
+
+.difficulty {
+    margin          : 15px 0;
+    position        : absolute;
+    top             : 10%;
+    right           : 5%;
+    display         : grid;
+    align-items     : center;
+    justify-content : center;
+    gap             : 10px;
+    padding         : 30px;
+    background      : #333;
+    border-radius   : 15px;
+    border          : 2px solid yellow;
+
+}
+
+.difficulty select {
+    padding         : 9px;
+    border          : none;
+    outline         : none;
+    border-radius   : 10px;
+    background      : yellow;
+    color           : black;
+    font-size       : 13px;
+}
+
+.popupoverlay {
+    position        : fixed;
+    inset           : 0;
+    background      : rgba(0, 0, 0, 0.75);
+    justify-content : center;
+    align-items     : center;
+    padding         : 20px;
+    z-index         : 100;
+    display         : none;
+}
+
+.popupoverlay.show {
+    display         : flex;
+}
+
+.popupbox {
+    background      : #252938;
+    width           : 100%;
+    max-width       : 320px;
+    padding         : 25px;
+    border-radius   : 14px;
+    text-align      : center;
+    border          : 2px solid white;
+}
+
+.popupbox h2 {
+    margin-bottom   : 12px;
+}
+
+.popupbox p {
+    color           : #b8bdcc;
+    margin-bottom   : 22px;
+}
+
+.popupbox button {
+    width           : 100%;
+    padding         : 12px;
+    margin-top      : 8px;
+    border          : none;
+    border-radius   : 7px;
+    background      : darkgoldenrod;
+    color           : black;
+    cursor          : pointer;
+    transition      : 0.3s;
+}
+
+.popupbox button:last-child {
+    background      : greenyellow;
+}
+
+.popupbox button:hover {
+    transform       : rotateZ(10deg);
+}
+
+.popupbox button:last-child:hover {
+    transform       : rotateZ(-10deg);
+}
+
+.square.premovetarget {
+    background      : #cd4a24;
+    outline         : 3px solid #fff1a8;
+    outline-offset  : -3px;
+}
+
+.gameinfo {
+    position        : absolute;
+    left            : 20px;
+    top             : 15%;
+    background      : #252938;
+    width           : 250px;
+    height          : 300px;
+    padding         : 14px;
+    border-radius   : 21px;
+    border          : 2px solid yellow;
+    overflow-y      : auto;
+    overscroll-behavior
+                    : contain;
+}
+
+.gameinfo h3 {
+    font-size       : 20px;
+    margin-bottom   : 10px;
+    font-family     : 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.capturedpieces {
+    font-size       : 17px;
+    display         : flex;
+    flex-wrap       : wrap;
+    gap             : 4px;
+}
+
+#movehistory {
+    max-height      : 210px;
+    overflow-y      : auto;
+    display         : grid;
+    gap             : 5px;
+    grid-template-columns
+                    : 45px 1fr 1fr;
+}
+
+#movehistory span {
+    padding         : 5px;
+    background      : #34394a;
+    border-radius   : 5px;
+    letter-spacing  : 2px;
+    border          : 1.5px solid yellow;
+}
+
+.historynumber {
+    color           : #a5aabd;
+}
+
+.lastmove {
+    box-shadow      : inset 0 0 0 4px yellow;
+}
+
+#nomovefirst {
+    position        : absolute;
+    left            : 34%;
+}
+
+.timer {
+    position        : absolute;
+    left            : 22%;
+    top             : 46%;
+    display         : grid;
+    gap             : 30px;
+}
+
+.timer h3 {
+    background      : greenyellow;
+    color           : black;
+    width           : 90px;
+    opacity         : 1;
+    border-radius   : 10px;
+    padding         : 5px;
+}
+
+.statspanel {
+    position        : absolute;
+    right           : 23%;
+    background      : gray;
+    color           : black;
+    padding         : 15px;
+    border-radius   : 21px;
+    border          : 2px solid yellow;
+}
+
+#sonimg {
+    position        : absolute;
+    bottom          : 0;
+    right           : 0;
+}
+
+#sonimg img {
+    width           : 400px;
+    height          : 300px;
+    border          : 4px solid yellow;
+    border-radius   : 15px;
+}
+
+#sonscreen {
+    display         : none;
+}
+
+#sonbtn {
+    position        : absolute;
+    right           : 39.5%;
+    width           : 25px;
+    height          : 25px;
+    border-radius   : 50%;
+    bottom          : 53%;
+    background      : #c13126;
+    border          : none;
+    opacity         : 0.3;
+    transition      : 0.5s;
+}
+
+#sonbtn:hover {
+    transform       : scale(0.8);
+    background      : brown;
+    opacity         : 1;
+}
+
+#sonscreen img{
+    width           : 1600px;
+}
+
+#abc {
+    position        : absolute;
+    right           : 20%;
+    bottom          : 10%;
+    font-size       : 20px;
+}
+
+#sonscreen h3 {
+    bottom          : 10%;
+    position        : absolute;
+    left            : 40%;
+}
+
+.evaluationbar {
+    width           : 10px;
+    height          : 443px;
+    background      : #222;
+    position        : absolute;
+    left            : 31.3%;
+    top             : 21%;
+    border          : 2px solid #555;
+    border-radius   : 8px;
+}
+
+.blackadvantage {
+    height          : 50%;
+    background      : #222;
+    transition      :  0.5s;
+}
+
+.whiteadvantage {
+    height          : 50%;
+    background      : white;
+    transition      :  0.5s;
+}
+
+.chesssquare {
+    cursor          : grab;
+}
+
+.chesspiece:active {
+    cursor          : grabbing;
+}
+
+.chesspiece {
+    cursor          : grab;
+    user-select     : none;
+    touch-action    : none;
+}
+
+.analysisscreen {
+    width           : 400px;
+    height          : 400px;
+    left            : 33%;
+    margin          : 20px 20px;
+    position        : absolute;
+    padding         : 20px;
+    background      : black;
+    color           : greenyellow;
+    border-radius   : 15px;
+    border          : 3px solid yellow;
+    display         : none;
+}
+
+.analysisscreen.show {
+    display         : block;
+}
+
+.analysissummary {
+    display         : flex;
+    justify-content : space-around;
+    gap             : 15px;
+    margin          : 20px 0;
+    text-align      : center;
+}
+
+.analysissummary div {
+    flex            : 1;
+    background      : yellow;
+    color           : black;
+    padding         : 15px;
+    border-radius   : 15px;
+}
+
+#analysislist {
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
+    gap             : 20px;
+    padding         : 12px;
+    background      : #333;
+    border-radius   : 8px;
+    margin          : 10px;
+    overflow-x      : auto;
+}
+
+.analysisrating {
+    font-weight     : bold;
+}
+
+.customizationpanel {
+    background      : #333;
+    color           : white;
+    position        : absolute;
+    padding         : 18px;
+    display         : grid;
+    border-radius   : 12px;
+    border          : 2px solid yellow;
+    bottom          : 2%;
+    left            : 3%;
+    gap             : 30px;
+    font-size       : 15px;
+}
+
+#chessboard.themeclassic .dark {
+    background      : #8fde28;
+}
+
+#chessboard.themeclassic .light {
+    background      : silver;
+}
+
+#chessboard.themeblue .light {
+    background      : white;
+}
+
+#chessboard.themeblue .dark {
+    background      : #2b5dfb;
+}
+
+#chessboard.themegreen .light {
+    background      : white;
+}
+
+#chessboard.themegreen .dark {
+    background      : #38ce65;
+}
+
+#chessboard.themepurple .light {
+    background      : white;
+}
+
+#chessboard.themepurple .dark {
+    background      : #c338ce;
+}
+
+#chessboard.themegray .light {
+    background      : white;
+}
+
+#chessboard.themegray .dark {
+    background      : #625c5c;
+}
